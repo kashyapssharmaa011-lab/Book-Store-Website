@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Book Store</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: darkblue;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .books {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .book {
+            background-color: white;
+            width: 200px;
+            margin: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid gray;
+            border-radius: 10px;
+        }
+
+        .book img {
+            width: 150px;
+            height: 150px;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .cart {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+        }
+
+        .remove {
+            background-color: red;
+        }
+
+        #total {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ABC College Book Store</h1>
+    <p>Welcome to Online Book Shop</p>
+</header>
+
+<h2>Available Books</h2>
+
+<div class="books">
+
+    <div class="book">
+        <img src="https://placehold.co/150x150?text=HTML" alt="HTML Book">
+        <h3>HTML Book</h3>
+        <p>Author: John Smith</p>
+        <p>Price: ₹200</p>
+        <button onclick="addToCart('HTML Book', 200)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="book">
+        <img src="https://placehold.co/150x150?text=CSS" alt="CSS Book">
+        <h3>CSS Book</h3>
+        <p>Author: David</p>
+        <p>Price: ₹250</p>
+        <button onclick="addToCart('CSS Book', 250)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="book">
+        <img src="https://placehold.co/150x150?text=JavaScript" alt="JavaScript Book">
+        <h3>JavaScript Book</h3>
+        <p>Author: James</p>
+        <p>Price: ₹300</p>
+        <button onclick="addToCart('JavaScript Book', 300)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="book">
+        <img src="https://placehold.co/150x150?text=Python" alt="Python Book">
+        <h3>Python Book</h3>
+        <p>Author: Mark</p>
+        <p>Price: ₹350</p>
+        <button onclick="addToCart('Python Book', 350)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="book">
+        <img src="https://placehold.co/150x150?text=Java" alt="Java Book">
+        <h3>Java Book</h3>
+        <p>Author: Robert</p>
+        <p>Price: ₹400</p>
+        <button onclick="addToCart('Java Book', 400)">
+            Add to Cart
+        </button>
+    </div>
+
+</div>
+
+<div class="cart">
+
+    <h2>Shopping Cart</h2>
+
+    <ul id="cartItems">
+        <li>No books added yet.</li>
+    </ul>
+
+    <p id="total">Total Price: ₹0</p>
+
+    <button onclick="clearCart()">
+        Clear Cart
+    </button>
+
+</div>
+
+<script>
+
+    let cart = [];
+
+    function addToCart(name, price) {
+
+        cart.push({
+            name: name,
+            price: price
+        });
+
+        displayCart();
+    }
+
+    function displayCart() {
+
+        let cartItems = document.getElementById("cartItems");
+
+        cartItems.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach(function(book, index) {
+
+            let li = document.createElement("li");
+
+            li.innerHTML = book.name + " - ₹" + book.price +
+            " <button class='remove' onclick='removeBook(" + index + ")'>Remove</button>";
+
+            cartItems.appendChild(li);
+
+            total = total + book.price;
+
+        });
+
+        if (cart.length == 0) {
+            cartItems.innerHTML = "<li>No books added yet.</li>";
+        }
+
+        document.getElementById("total").innerHTML =
+        "Total Price: ₹" + total;
+    }
+
+    function removeBook(index) {
+
+        cart.splice(index, 1);
+
+        displayCart();
+    }
+
+    function clearCart() {
+
+        cart = [];
+
+        displayCart();
+    }
+
+</script>
+
+</body>
+</html>
